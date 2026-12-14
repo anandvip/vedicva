@@ -250,6 +250,51 @@
       flex-shrink: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    a.print-btn {
+      text-decoration: none;
+    }
+
+    /* phones: the header keeps Print only; the full-report card sits on the Windows tab */
+    @media (max-width: 520px) {
+      .header-link { display: none; }
+    }
+
+    .report-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--ink-primary);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .report-link:hover .report-link-title,
+    .report-link:focus-visible .report-link-title {
+      text-decoration: underline;
+    }
+
+    .report-link-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 2px 0 4px;
+    }
+
+    .report-link-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
     .print-btn:active {
       background-color: var(--ink-primary);
       color: var(--bg-canvas);
@@ -1115,6 +1160,8 @@
         <div class="brand-sub">Simha Lagna · Mithuna Moon</div>
       </div>
       </div>
+      <div class="header-actions">
+      <a class="print-btn header-link" href="2630/" aria-label="Open the fuller 2026–2030 report">Full report</a>
       <button type="button" class="print-btn" onclick="window.print()" aria-label="Print Ledger Report">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -1123,6 +1170,7 @@
         </svg>
         Print
       </button>
+      </div>
     </header>
 
     <!-- Main Dynamic View -->
@@ -1744,6 +1792,15 @@
           <div class="climate-dates mono">Now – 12 Apr 2027</div>
           <p class="climate-desc">Saturn 10th from Moon, Rahu 8th, Jupiter &amp; Mars retrograde. Prepare, build liquidity, and consolidate.</p>
         </section>
+
+        <a class="report-link" href="2630/" aria-label="Open the fuller 2026–2030 report">
+          <div class="climate-top">
+            <span class="micro">Fuller Edition</span>
+            <span class="micro mono">2630 →</span>
+          </div>
+          <div class="report-link-title">Jyotish Timing Report 2026–2030, full report</div>
+          <p class="report-link-desc">Best and avoid stretches, eclipse table, Ashtakavarga snapshot, and changes since the 24 Nov cross-check.</p>
+        </a>
 
         ${renderWinSwitch()}
 
